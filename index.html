@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Live Currency Converter - Convert currencies globally with real-time exchange rates.">
+    <title>Live Currency Converter | Real-Time Rates</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-coins"></i> Currency Converter</h1>
+            <p>Get real-time exchange rates instantly</p>
+        </header>
+
+        <main class="converter-card">
+            <form id="converter-form">
+                <div class="amount-section">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" value="1" min="1" step="any" placeholder="Enter amount">
+                </div>
+
+                <div class="dropdown-section">
+                    <div class="from-section">
+                        <label>From</label>
+                        <div class="select-box">
+                            <img id="from-flag" src="https://flagcdn.com/w40/us.png" alt="USD Flag">
+                            <select id="from-currency"></select>
+                        </div>
+                    </div>
+
+                    <button type="button" id="swap-btn" title="Swap Currencies">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+
+                    <div class="to-section">
+                        <label>To</label>
+                        <div class="select-box">
+                            <img id="to-flag" src="https://flagcdn.com/w40/in.png" alt="INR Flag">
+                            <select id="to-currency"></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="loading-spinner" class="spinner hidden">
+                    <div class="bounce1"></div>
+                    <div class="bounce2"></div>
+                    <div class="bounce3"></div>
+                </div>
+
+                <div id="result-container" class="result-container">
+                    <p id="conversion-text">1 USD = 83.00 INR</p>
+                    <h2 id="converted-amount">83.00 INR</h2>
+                </div>
+
+                <div id="error-message" class="error-container hidden">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <p>Failed to fetch exchange rates. Please try again.</p>
+                </div>
+            </form>
+        </main>
+
+        <footer>
+            <div class="last-updated">
+                <i class="far fa-clock"></i> Last updated: <span id="update-time">Loading...</span>
+            </div>
+            <div class="credits">
+                Powered by <a href="https://www.exchangerate-api.com" target="_blank">ExchangeRate-API</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
